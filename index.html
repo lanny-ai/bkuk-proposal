@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified People Intelligence — Burger King UK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bk-flame: #D72300;
+    --bk-brown: #502314;
+    --bk-deep: #1A1216;
+    --bk-orange: #FF8732;
+    --bk-cream: #F5EBDC;
+    --surface: #0D0B0E;
+    --surface-2: #161318;
+    --surface-3: #1E1A21;
+    --card: #1E1A21;
+    --card-border: #2E2833;
+    --text: #F0ECF3;
+    --text-secondary: #9B93A3;
+    --text-muted: #6B6372;
+    --accent: #FF8732;
+    --accent-glow: rgba(255,135,50,0.15);
+    --success: #34D399;
+    --warning: #FBBF24;
+    --danger: #F87171;
+    --gradient-flame: linear-gradient(135deg, #D72300 0%, #FF8732 100%);
+    --gradient-dark: linear-gradient(180deg, #0D0B0E 0%, #161318 100%);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(215,35,0,0.08) 0%, rgba(255,135,50,0.04) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,135,50,0.1);
+    border: 1px solid rgba(255,135,50,0.25);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    color: var(--accent);
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    position: relative;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .flame {
+    background: var(--gradient-flame);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin: 0 auto;
+    font-weight: 400;
+    line-height: 1.8;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    position: relative;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-size: 32px;
+    font-weight: 800;
+    background: var(--gradient-flame);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Section */
+  .section-block {
+    margin: 64px 0 0;
+  }
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    max-width: 600px;
+    line-height: 1.75;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    padding: 32px;
+    margin-bottom: 16px;
+  }
+
+  /* System map */
+  .system-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .system-item {
+    background: var(--surface-2);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .system-item .s-name {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .system-item .s-role {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .system-item.current {
+    border-color: var(--card-border);
+  }
+  .system-item.cortex {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .system-item.cortex .s-name {
+    color: var(--accent);
+  }
+
+  /* The gap visualization */
+  .gap-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  .gap-box {
+    background: var(--surface-2);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 100px;
+  }
+  .gap-arrow {
+    color: var(--text-muted);
+    font-size: 18px;
+  }
+  .gap-arrow.broken {
+    color: var(--danger);
+    position: relative;
+  }
+  .gap-center {
+    background: var(--accent-glow);
+    border: 1px solid rgba(255,135,50,0.3);
+    border-radius: 14px;
+    padding: 16px 24px;
+    text-align: center;
+  }
+  .gap-center .gc-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .gap-center .gc-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Metric cards */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .metric-card {
+    background: var(--surface-2);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .metric-card .m-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  .metric-card .m-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .metric-card .m-value.flame {
+    background: var(--gradient-flame);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .metric-card .m-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Scenario blocks */
+  .scenario {
+    background: var(--surface-2);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 14px 0;
+    border-left: 3px solid var(--accent);
+  }
+  .scenario .s-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .scenario .s-title {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .scenario .s-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-retention { background: rgba(248,113,113,0.15); color: #F87171; }
+  .tag-efficiency { background: rgba(251,191,36,0.15); color: #FBBF24; }
+  .tag-growth { background: rgba(52,211,153,0.15); color: #34D399; }
+  .tag-insight { background: rgba(255,135,50,0.15); color: #FF8732; }
+  .scenario .s-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .scenario .s-impact {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Scale visual */
+  .scale-row {
+    display: flex;
+    gap: 14px;
+    margin: 16px 0;
+    align-items: stretch;
+  }
+  .scale-card {
+    flex: 1;
+    background: var(--surface-2);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .scale-card .sc-num {
+    font-size: 36px;
+    font-weight: 800;
+    background: var(--gradient-flame);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .scale-card .sc-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .scale-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    color: var(--accent);
+  }
+
+  /* ROI table */
+  .roi-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .roi-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: rgba(255,135,50,0.1);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .roi-table th:first-child { border-radius: 10px 0 0 0; }
+  .roi-table th:last-child { border-radius: 0 10px 0 0; }
+  .roi-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--card-border);
+    color: var(--text-secondary);
+  }
+  .roi-table tr:last-child td {
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .roi-table .val { text-align: right; font-weight: 600; }
+  .roi-table .val.positive { color: var(--success); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    margin: 24px 0;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--card-border));
+  }
+  .tl-step {
+    position: relative;
+    padding: 16px 0;
+  }
+  .tl-step::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 22px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+  }
+  .tl-week {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--accent-glow);
+    border: 1px solid rgba(255,135,50,0.2);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .callout .c-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 56px 0;
+  }
+
+  /* Impact */
+  .impact-section {
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    padding: 48px 36px;
+    margin: 56px 0;
+    text-align: center;
+  }
+  .impact-section h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 32px;
+    letter-spacing: -0.3px;
+  }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+  }
+  .impact-item { padding: 12px; }
+  .impact-number {
+    font-size: 36px;
+    font-weight: 800;
+    background: var(--gradient-flame);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .impact-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 48px 24px 64px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .footer .tagline {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 60px 20px 48px; }
+    .hero-stats { gap: 24px; }
+    .hero-stat .num { font-size: 24px; }
+    .card { padding: 22px; }
+    .system-grid { grid-template-columns: 1fr 1fr; }
+    .metric-grid { grid-template-columns: 1fr; }
+    .scale-row { flex-direction: column; }
+    .scale-arrow { transform: rotate(90deg); justify-content: center; }
+    .gap-visual { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Strategic Brief · Confidential</div>
+  <h1>Unified <span class="flame">People Intelligence</span> at Scale</h1>
+  <p>An AI integration layer that connects BKUK's existing people systems into a single operational brain — unlocking insights that no individual platform can deliver alone.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">574</div>
+      <div class="label">Restaurants</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">6,000</div>
+      <div class="label">Team Members</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">£449M</div>
+      <div class="label">Revenue</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">30+</div>
+      <div class="label">New Sites 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: The Gap -->
+  <div class="section-block">
+    <div class="section-label">The Opportunity</div>
+    <div class="section-title">Four world-class systems. Zero connective tissue.</div>
+    <div class="section-sub">BKUK has invested in best-of-breed platforms for every dimension of people operations. Each excels in isolation. But the intelligence between them — the patterns that only emerge when you connect scheduling data to engagement data to training data to retention data — doesn't exist yet.</div>
+
+    <div class="card">
+      <div class="system-grid">
+        <div class="system-item current">
+          <div class="s-name">Fourth</div>
+          <div class="s-role">Workforce Management<br>Auto-Scheduling · Labour Cost</div>
+        </div>
+        <div class="system-item current">
+          <div class="s-name">Oak Engage</div>
+          <div class="s-role">BK Hub · Comms<br>Onboarding · Culture</div>
+        </div>
+        <div class="system-item current">
+          <div class="s-name">Thrive</div>
+          <div class="s-role">Learning & Development<br>Ignite · Fast Track</div>
+        </div>
+        <div class="system-item current">
+          <div class="s-name">AMS AI</div>
+          <div class="s-role">Recruitment<br>Conversational AI · Pipeline</div>
+        </div>
+      </div>
+
+      <div class="gap-visual">
+        <div class="gap-box">Scheduling data</div>
+        <div class="gap-arrow broken">✕</div>
+        <div class="gap-box">Engagement data</div>
+        <div class="gap-arrow broken">✕</div>
+        <div class="gap-box">Training data</div>
+        <div class="gap-arrow broken">✕</div>
+        <div class="gap-box">Retention data</div>
+      </div>
+
+      <div class="gap-center">
+        <div class="gc-label">The missing layer</div>
+        <div class="gc-text">An AI that reads across all four platforms simultaneously — connecting workforce patterns, engagement signals, training completion, and retention risk into a single intelligence layer accessible from your phone.</div>
+      </div>
+
+      <div class="system-grid" style="margin-top: 20px;">
+        <div class="system-item cortex" style="grid-column: 1 / -1;">
+          <div class="s-name">Cortex — The Intelligence Layer</div>
+          <div class="s-role">Sits on top. Replaces nothing. Connects everything. Surfaces what matters.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: What It Sees -->
+  <div class="divider"></div>
+
+  <div class="section-block">
+    <div class="section-label">Cross-Platform Intelligence</div>
+    <div class="section-title">The insights that only emerge when systems talk to each other.</div>
+    <div class="section-sub">Each scenario below requires data from multiple platforms simultaneously. No single system can surface these. The intelligence layer can.</div>
+
+    <div class="scenario">
+      <div class="s-header">
+        <div class="s-title">Scheduling patterns predict turnover — 6 weeks early</div>
+        <span class="s-tag tag-retention">Retention</span>
+      </div>
+      <div class="s-body">
+        Fourth shows a crew member picking up extra shifts for 3 weeks, then dropping to minimum hours. Oak Engage shows they've stopped opening the BK Hub app. Thrive shows their training stalled mid-module. Individually, three unremarkable data points. Together: a resignation in 2-4 weeks.<br><br>
+        The intelligence layer spots this pattern across 6,000 team members in real time — and flags the 15 people across the estate who are showing it right now, ranked by tenure, performance, and cost-to-replace.
+      </div>
+      <div class="s-impact">Estimated value: 5% reduction in avoidable turnover = £180K-£250K annually in reduced recruitment and training costs.</div>
+    </div>
+
+    <div class="scenario">
+      <div class="s-header">
+        <div class="s-title">New site launch intelligence — from 574 previous data points</div>
+        <span class="s-tag tag-growth">Growth</span>
+      </div>
+      <div class="s-body">
+        You're opening 30+ restaurants this year. Each one is an onboarding and retention risk. The intelligence layer analyses every previous launch: which onboarding sequences had the lowest 90-day dropout rates, which shift patterns stabilised fastest, which training paths produced the highest-performing crews within 8 weeks.<br><br>
+        Instead of each new site learning from scratch, every new restaurant opens with the playbook from your best launches — automatically.
+      </div>
+      <div class="s-impact">Target: Reduce new site 90-day dropout rate by an additional 15% beyond BK Hub's current 40% improvement.</div>
+    </div>
+
+    <div class="scenario">
+      <div class="s-header">
+        <div class="s-title">Promotion readiness scoring — data-driven, not gut-driven</div>
+        <span class="s-tag tag-insight">Insight</span>
+      </div>
+      <div class="s-body">
+        66% of your restaurant managers are promoted internally. That's exceptional. But how do you identify the next cohort? Right now it depends on individual manager judgment, regional visibility, and whoever shouts loudest.<br><br>
+        The intelligence layer scores every crew member against the actual data profile of your successfully promoted managers: Thrive training velocity, shift reliability from Fourth, engagement patterns on Oak, guest feedback correlation. The Ignite and Fast Track programmes get fed the right candidates — not just the visible ones.
+      </div>
+      <div class="s-impact">Better promotion decisions = lower management turnover, faster site maturity, reduced external recruitment spend.</div>
+    </div>
+
+    <div class="scenario">
+      <div class="s-header">
+        <div class="s-title">Labour cost intelligence beyond scheduling</div>
+        <span class="s-tag tag-efficiency">Efficiency</span>
+      </div>
+      <div class="s-body">
+        Fourth's auto-scheduling already saved ~1% on labour costs and neutralised minimum wage increases. But scheduling is only one variable. The intelligence layer connects scheduling efficiency to training completion (undertrained staff are slower, costing labour hours), engagement levels (disengaged teams have higher error rates, waste, and customer complaints), and seasonal demand patterns across the entire estate.<br><br>
+        The result: labour optimisation that accounts for performance quality, not just headcount.
+      </div>
+      <div class="s-impact">Projected: Additional 0.5-1% labour cost improvement through performance-aware scheduling = £2.2M-£4.5M at current revenue.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Scale -->
+  <div class="divider"></div>
+
+  <div class="section-block">
+    <div class="section-label">The Scale Advantage</div>
+    <div class="section-title">574 restaurants means 574 experiments running simultaneously.</div>
+    <div class="section-sub">Most businesses learn from their own mistakes one at a time. At BKUK's scale, the intelligence layer turns every restaurant into a data point — and every pattern into an advantage.</div>
+
+    <div class="card">
+      <div class="scale-row">
+        <div class="scale-card">
+          <div class="sc-num">574</div>
+          <div class="sc-label">Restaurants today</div>
+        </div>
+        <div class="scale-arrow">→</div>
+        <div class="scale-card">
+          <div class="sc-num">604+</div>
+          <div class="sc-label">Restaurants end of 2026</div>
+        </div>
+        <div class="scale-arrow">→</div>
+        <div class="scale-card">
+          <div class="sc-num">700+</div>
+          <div class="sc-label">Medium-term target</div>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="m-label">What the layer learns</div>
+          <div class="m-value flame">Every site</div>
+          <div class="m-desc">Which shift patterns produce the best retention. Which training sequences reduce time-to-competence. Which onboarding flows cut dropout. Across every single restaurant, continuously.</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">What compounds</div>
+          <div class="m-value flame">Every day</div>
+          <div class="m-desc">A pattern spotted in Bristol improves a launch in Birmingham. A retention intervention that worked in Manchester becomes a standard play in Leeds. Intelligence flows across the estate in real time.</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="c-label">The moat</div>
+        Competitors can copy your menu, your store design, even your technology stack. They cannot copy the accumulated intelligence from 574 restaurants and 6,000 team members running through a system that gets smarter every day. That data asset is uniquely yours — and it deepens with every new site you open.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Franchise Intelligence -->
+  <div class="divider"></div>
+
+  <div class="section-block">
+    <div class="section-label">Franchise & Company-Owned</div>
+    <div class="section-title">One intelligence layer across two operating models.</div>
+    <div class="section-sub">The company-owned vs sub-franchise split creates natural information silos. Different operators, different standards, different visibility. The intelligence layer dissolves that boundary.</div>
+
+    <div class="card">
+      <div class="scenario">
+        <div class="s-header">
+          <div class="s-title">Franchise performance benchmarking</div>
+          <span class="s-tag tag-insight">Insight</span>
+        </div>
+        <div class="s-body">
+          Which sub-franchise operators have the best retention rates? Which ones are consistently below the group average on training completion? Where are the sites that outperform on labour efficiency — and what are they doing differently?<br><br>
+          Right now, answering these questions requires pulling data from multiple systems and manual analysis. The intelligence layer answers them instantly — and tracks trends over time so you can see whether intervention is working.
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="s-header">
+          <div class="s-title">Consistent standards at scale</div>
+          <span class="s-tag tag-growth">Growth</span>
+        </div>
+        <div class="s-body">
+          As you grow toward 700+ sites with more sub-franchise partners, maintaining BK standards becomes exponentially harder. The intelligence layer gives you a live view of people metrics across every site — company-owned and franchised — flagging drift before it becomes a problem.<br><br>
+          A franchise site where training completion drops below threshold. A region where shift no-shows are trending up. A new operator whose 90-day retention is significantly below the group benchmark. Spotted in days, not quarters.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: ROI -->
+  <div class="divider"></div>
+
+  <div class="section-block">
+    <div class="section-label">Return on Investment</div>
+    <div class="section-title">Conservative projections at BKUK scale.</div>
+    <div class="section-sub">Based on published BKUK metrics, industry benchmarks, and the improvements already demonstrated by existing platform deployments.</div>
+
+    <div class="card">
+      <table class="roi-table">
+        <thead>
+          <tr>
+            <th>Lever</th>
+            <th class="val">Annual Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Turnover reduction (5% improvement on avoidable attrition)<br><span style="color: var(--text-muted); font-size: 12px;">Reduced recruitment, training, and productivity loss costs</span></td>
+            <td class="val positive">£180K — £250K</td>
+          </tr>
+          <tr>
+            <td>Labour cost optimisation (additional 0.5% through performance-aware scheduling)<br><span style="color: var(--text-muted); font-size: 12px;">Beyond Fourth's current ~1% auto-scheduling savings</span></td>
+            <td class="val positive">£2.2M — £4.5M</td>
+          </tr>
+          <tr>
+            <td>New site launch efficiency (15% reduction in 90-day dropout)<br><span style="color: var(--text-muted); font-size: 12px;">Faster ramp-up, lower replacement costs across 30+ launches</span></td>
+            <td class="val positive">£90K — £150K</td>
+          </tr>
+          <tr>
+            <td>Manager development pipeline (faster internal promotion, reduced external hires)<br><span style="color: var(--text-muted); font-size: 12px;">Data-driven candidate identification for Ignite & Fast Track</span></td>
+            <td class="val positive">£120K — £200K</td>
+          </tr>
+          <tr>
+            <td><strong>Total estimated annual value</strong></td>
+            <td class="val positive"><strong>£2.6M — £5.1M</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="c-label">Note</div>
+        These projections are conservative and exclude downstream revenue impact from improved customer experience (better-trained, more engaged teams directly correlate with higher NPS and sales per site) and the strategic value of the accumulated data asset over time.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Implementation -->
+  <div class="divider"></div>
+
+  <div class="section-block">
+    <div class="section-label">Implementation</div>
+    <div class="section-title">Deployed alongside existing systems. No disruption.</div>
+    <div class="section-sub">The intelligence layer connects via APIs to Fourth, Oak Engage, Thrive, and your recruitment platform. No data migration. No system replacement. No retraining.</div>
+
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-week">Weeks 1-2</div>
+          <div class="tl-title">Integration & Data Mapping</div>
+          <div class="tl-desc">API connections established to all four platforms. Data structures mapped and validated. Security and data governance review completed. No impact on day-to-day operations.</div>
+        </div>
+        <div class="tl-step">
+          <div class="tl-week">Weeks 3-4</div>
+          <div class="tl-title">Pattern Learning</div>
+          <div class="tl-desc">The system ingests historical data and begins identifying cross-platform patterns — retention signals, scheduling/engagement correlations, training effectiveness metrics. Initial insights delivered for validation against known outcomes.</div>
+        </div>
+        <div class="tl-step">
+          <div class="tl-week">Weeks 5-6</div>
+          <div class="tl-title">Pilot Deployment</div>
+          <div class="tl-desc">Live intelligence layer deployed across a pilot region (50-75 sites). Real-time retention alerts, promotion readiness scoring, and cross-platform dashboards available via mobile. Feedback loop with regional managers to refine signal accuracy.</div>
+        </div>
+        <div class="tl-step">
+          <div class="tl-week">Weeks 7-10</div>
+          <div class="tl-title">Full Estate Rollout</div>
+          <div class="tl-desc">Expanded to all 574 sites. Intelligence layer now covers the entire people operation — scheduling, engagement, training, recruitment, retention — in a single view. Continuously learning, continuously improving.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impact -->
+  <div class="impact-section">
+    <h2>The <span style="background: var(--gradient-flame); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Compound Effect</span></h2>
+    <div class="impact-grid">
+      <div class="impact-item">
+        <div class="impact-number">4 → 1</div>
+        <div class="impact-desc">Platforms unified into one intelligence layer</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number">£2.6-5.1M</div>
+        <div class="impact-desc">Estimated annual value at current scale</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number">6 weeks</div>
+        <div class="impact-desc">From integration to pilot deployment</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-number">700+</div>
+        <div class="impact-desc">Sites — the intelligence scales with you</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing -->
+  <div class="section-block" style="margin-bottom: 56px;">
+    <div class="card" style="text-align: center; padding: 44px 36px; border-color: rgba(255,135,50,0.2);">
+      <p style="font-size: 22px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.3px;">The systems are already in place.<br>The data already exists.</p>
+      <p style="font-size: 15px; color: var(--text-secondary); max-width: 520px; margin: 0 auto; line-height: 1.8;">
+        BKUK has invested in world-class platforms for every dimension of people operations. The intelligence layer doesn't replace that investment — it multiplies it. By connecting what Fourth knows about scheduling with what Oak knows about engagement with what Thrive knows about development, you unlock a category of insight that no single vendor can provide.
+      </p>
+      <p style="font-size: 15px; color: var(--text-secondary); max-width: 520px; margin: 16px auto 0; line-height: 1.8;">
+        At 574 restaurants, the value is significant.<br>At 700+, it becomes a structural competitive advantage.
+      </p>
+      <p style="font-size: 15px; max-width: 520px; margin: 20px auto 0; line-height: 1.8; font-weight: 600; color: var(--accent);">
+        The question isn't whether this intelligence matters.<br>It's who builds it first.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p class="tagline">Prepared for Matthew Viner · Director of People Operations, Burger King UK</p>
+  <p>June 2026 · Confidential</p>
+</div>
+
+</body>
+</html>
